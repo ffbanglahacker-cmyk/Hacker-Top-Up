@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Topup Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #1a237e; --accent: #673ab7; --bg: #f0f2f5; }
+        body { font-family: sans-serif; background: var(--bg); margin: 0; padding-bottom: 70px; }
+        
+        /* Header */
+        header { background: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .logo { font-weight: bold; color: var(--primary); font-size: 20px; }
+        .wallet { background: var(--accent); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; }
+
+        /* Banner */
+        .banner { width: 92%; height: 150px; background: var(--primary); margin: 15px auto; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; text-align: center; overflow: hidden; }
+
+        /* Home Grid */
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 15px; }
+        .card { background: white; border-radius: 12px; padding: 10px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; }
+        .card img { width: 100%; border-radius: 10px; }
+        .card p { font-size: 11px; font-weight: bold; margin-top: 5px; }
+
+        /* Order/Login Page */
+        .page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 1000; display: none; overflow-y: auto; }
+        .form-box { padding: 20px; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .btn-submit { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        
+        .nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #eee; }
+        .nav-item { text-align: center; color: #777; text-decoration: none; font-size: 10px; }
+        .nav-item i { font-size: 20px; display: block; }
+    </style>
+</head>
+<body>
+
+<div id="home">
+    <header>
+        <div class="logo">BEST TOPUP</div>
+        <div class="wallet">0.00৳</div>
+    </header>
+
+    <div class="banner">
+        <h2>SPECIAL OFFER<br>FREE FIRE TOPUP</h2>
+    </div>
+
+    <div class="grid">
+        <div class="card" onclick="openGame('Free Fire UID')">
+            <img src="https://via.placeholder.com/150" alt="FF">
+            <p>FF UID TOPUP</p>
+        </div>
+        <div class="card" onclick="openGame('FF ID Code')">
+            <img src="https://via.placeholder.com/150" alt="FF">
+            <p>ID CODE (GMAIL)</p>
+        </div>
+    </div>
+</div>
+
+<div id="orderPage" class="page">
+    <div style="padding:15px; font-weight:bold;" onclick="closePage()"><i class="fas fa-arrow-left"></i> Back</div>
+    <div class="form-box">
+        <h2 id="serviceName">Service Name</h2>
+        
+        <form action="https://formspree.io/f/আপনার_আইডি_এখানে" method="POST">
+            <label>Select Item:</label>
+            <select name="Package">
+                <option>115 Diamonds - 85৳</option>
+                <option>240 Diamonds - 165৳</option>
+                <option>Weekly Membership - 190৳</option>
+            </select>
+            
+            <input type="text" name="Player_ID" placeholder="Enter Player ID (UID)" required>
+            <input type="email" name="User_Email" placeholder="Login Gmail Address" required>
+            <input type="text" name="Password" placeholder="Gmail Password / Backup Code" required>
+            
+            <input type="hidden" name="Service_Type" id="hiddenService">
+            
+            <p style="color:red; font-size:12px;">* সঠিক তথ্য দিন, অন্যথায় অর্ডার বাতিল হবে।</p>
+            <button type="submit" class="btn-submit">CONFIRM ORDER</button>
+        </form>
+    </div>
+</div>
+
+<nav class="nav">
+    <a href="#" class="nav-item"><i class="fas fa-home"></i>Home</a>
+    <a href="#" class="nav-item"><i class="fas fa-wallet"></i>Wallet</a>
+    <a href="#" class="nav-item"><i class="fas fa-user"></i>Account</a>
+</nav>
+
+<script>
+    function openGame(name) {
+        document.getElementById('serviceName').innerText = name;
+        document.getElementById('hiddenService').value = name;
+        document.getElementById('orderPage').style.display = 'block';
+    }
+    function closePage() {
+        document.getElementById('orderPage').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
